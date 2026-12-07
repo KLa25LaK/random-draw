@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>珍奶大仙擲筊分組</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 廟口熱鬧、正經八百地胡鬧
+   IDEA: 一座小廟的供桌，神明是一杯珍奶
+   PICTURE: 神桌＋珍奶大仙＋地上落下的兩片紅色筊杯
+   COLOUR and TYPE: 廟紅、金箔、紙黃；Noto Serif TC 當匾額，霞鶩文楷當人話
+   LAYOUT: 一整個畫面就是廟，底下兩顆按鈕 */
+:root{color-scheme:dark;--gold:#f2c14e;--paper:#fbf0d4;--ink:#fdeed0;--muted:#e9c9a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#a3241c 0,#5a0f0c 55%,#2c0605 100%) fixed;color:var(--ink);font:17px/1.55 "LXGW WenKai TC","Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="jgR" cx=".34" cy=".4" r=".72"><stop offset="0" stop-color="#ff9f8f"/><stop offset=".3" stop-color="#e04a3e"/><stop offset=".75" stop-color="#a91f16"/><stop offset="1" stop-color="#4f0805"/></radialGradient>
+  <linearGradient id="jgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4463b"/><stop offset="1" stop-color="#b8322a"/></linearGradient>
+</defs></svg>
+
+<style>
+h1{font:900 clamp(24px,3.6vw,36px)/1.05 "Noto Serif TC",serif;margin:0;padding:16px 0 12px;color:var(--gold);letter-spacing:.06em;text-align:center}
+.stage{position:relative;container-type:inline-size;width:100%;aspect-ratio:1000/625;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0008,inset 0 0 0 2px #f2c14e55;background:#4a0b09;user-select:none}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+#dwrap{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+#dwrap.aside{transform:translateX(-200px)}
+#deity{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#deity [data-f]{display:none}
+#deity[data-mood=normal] [data-f=normal],#deity[data-mood=laugh] [data-f=laugh],#deity[data-mood=meh] [data-f=meh],#deity[data-mood=yes] [data-f=yes],#deity[data-mood=shock] [data-f=shock],#deity[data-mood=up] [data-f=up],#deity[data-mood=nervous] [data-f=nervous],#deity[data-mood=squint] [data-f=squint],#deity[data-mood=peek] [data-f=peek],#deity[data-mood=side] [data-f=side],#deity[data-mood=excited] [data-f=excited]{display:inline}
+#deity[data-mood=yes] .halo,#deity[data-mood=excited] .halo{opacity:1;stroke-width:9}
+.halo{opacity:.55;transition:.4s}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .35s ease-in-out infinite alternate}
+.flame.b{animation-duration:.47s}
+@keyframes fl{to{transform:scale(.86,1.12) skewX(4deg)}}
+.smoke{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;animation:smk 4s linear infinite}
+.smoke.b{animation-delay:1.3s}.smoke.c{animation-delay:2.6s}
+@keyframes smk{0%{opacity:0;transform:translateY(0)}20%{opacity:.35}100%{opacity:0;transform:translateY(-120px)}}
+/* 筊杯 */
+.jiao{position:absolute;left:50%;top:125%;width:7.2%;transform:translate(-50%,-50%);filter:drop-shadow(0 .6cqw .4cqw #000a)}
+.rock{transform-origin:50% 80%}
+.pc{display:block;width:100%;overflow:visible}
+.pc .body{fill:url(#jgR);stroke:#4a0a06;stroke-width:2}
+.pc .flt{display:none}
+.jiao.flat .body{fill:#8e1a13}
+.jiao.flat .cvx{display:none}
+.jiao.flat .flt{display:block}
+/* 判決 */
+.say{position:absolute;left:50%;bottom:3%;width:92%;transform:translate(-50%,40%) scale(.85);opacity:0;pointer-events:none;background:var(--paper);color:#3b1a0c;border:.5cqw double #8b1a12;border-radius:1.4cqw;padding:1.6cqw 9cqw 1.6cqw 3cqw;text-align:center;box-shadow:0 2cqw 5cqw #000b;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.say.show{opacity:1;transform:translate(-50%,0)}
+.say p{margin:0;font:700 max(13px,3.2cqw)/1.5 "LXGW WenKai TC",serif;text-wrap:balance}
+.say .grp{display:inline-block;vertical-align:middle;margin:0 .4cqw;padding:.2cqw 1.6cqw;border-radius:1cqw;background:var(--c);color:#3a0a06;font:900 max(20px,5.6cqw)/1.15 "Noto Serif TC",serif;box-shadow:inset 0 -.5cqw 0 #0002}
+.jiao.glow{filter:drop-shadow(0 0 1.4cqw #ffd76acc) drop-shadow(0 .8cqw .6cqw #000a)}
+.say .seal{position:absolute;right:1.4cqw;bottom:1.2cqw;width:6.4cqw;aspect-ratio:1;border:.3cqw solid #c22a20;color:#c22a20;border-radius:.8cqw;display:grid;place-items:center;font:900 max(9px,1.5cqw)/1.1 "Noto Serif TC",serif;transform:rotate(-12deg);opacity:.85}
+.say.show .seal{animation:stamp .35s .35s both}
+@keyframes stamp{from{transform:scale(2.2) rotate(-12deg);opacity:0}}
+</style>
+<div class="wrap">
+<h1>珍奶大仙・擲筊分組</h1>
+<div class="stage" id="stage">
+<svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1410"/><stop offset="1" stop-color="#3d0907"/></linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c792"/><stop offset=".6" stop-color="#d79d62"/><stop offset="1" stop-color="#b47a43"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a2c"/><stop offset="1" stop-color="#2a1711"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+    <g id="lt">
+      <line x1="0" y1="-30" x2="0" y2="-20" stroke="#2a1410" stroke-width="2"/>
+      <rect x="-9" y="-23" width="18" height="6" rx="2" fill="#2a1410"/>
+      <ellipse cx="0" cy="0" rx="18" ry="20" fill="#d42a1f"/>
+      <g fill="none" stroke="#8e140e" stroke-width="1.2" opacity=".6"><path d="M-9 -18 C -15 -6 -15 6 -9 18"/><path d="M9 -18 C 15 -6 15 6 9 18"/><path d="M0 -20 V 20"/></g>
+      <ellipse cx="-7" cy="-5" rx="4" ry="9" fill="#fff" opacity=".22"/>
+      <rect x="-9" y="17" width="18" height="6" rx="2" fill="#2a1410"/>
+      <path d="M-3 23 v14 M0 23 v16 M3 23 v14" stroke="#e0b040" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1000" height="625" fill="url(#wall)"/>
+  <g opacity=".12" stroke="#f2c14e" stroke-width="2" fill="none"><path d="M0 100h1000M0 440h1000"/><path d="M60 100v340M940 100v340"/></g>
+  <circle cx="500" cy="200" r="260" fill="url(#glow)"/>
+  <rect x="330" y="16" width="340" height="64" rx="6" fill="#2b0605" stroke="#f2c14e" stroke-width="4"/>
+  <text x="500" y="62" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="38" fill="#f2c14e" letter-spacing="14">有求必應</text>
+  <g><path d="M0 24 Q165.0 74 330 28" fill="none" stroke="#2a1410" stroke-width="2"/><use href="#lt" x="33" y="63"/><use href="#lt" x="99" y="75"/><use href="#lt" x="165" y="80"/><use href="#lt" x="231" y="77"/><use href="#lt" x="297" y="66"/><path d="M670 28 Q835.0 74 1000 24" fill="none" stroke="#2a1410" stroke-width="2"/><use href="#lt" x="703" y="66"/><use href="#lt" x="769" y="77"/><use href="#lt" x="835" y="80"/><use href="#lt" x="901" y="75"/><use href="#lt" x="967" y="63"/><path d="M0 118 Q160.0 168 320 122" fill="none" stroke="#2a1410" stroke-width="2"/><use href="#lt" x="32" y="157"/><use href="#lt" x="96" y="169"/><use href="#lt" x="160" y="174"/><use href="#lt" x="224" y="171"/><use href="#lt" x="288" y="160"/><path d="M680 122 Q840.0 168 1000 118" fill="none" stroke="#2a1410" stroke-width="2"/><use href="#lt" x="712" y="160"/><use href="#lt" x="776" y="171"/><use href="#lt" x="840" y="174"/><use href="#lt" x="904" y="169"/><use href="#lt" x="968" y="157"/></g>
+  <!-- floor -->
+  <rect y="445" width="1000" height="180" fill="url(#floor)"/>
+  <g stroke="#00000055" stroke-width="2"><path d="M0 500h1000M0 565h1000"/><path d="M500 445v180M330 445l-120 180M670 445l120 180M160 445l-260 180M840 445l260 180"/></g>
+  <!-- deity -->
+  <g id="dwrap"><g id="deity" data-mood="normal">
+    <g class="halo" fill="none" stroke="#f2c14e" stroke-width="6"><circle cx="500" cy="190" r="132"/><circle cx="500" cy="190" r="146" stroke-width="2" stroke-dasharray="4 10"/></g>
+    <g fill="#fff6ea"><circle cx="420" cy="318" r="26"/><circle cx="460" cy="306" r="30"/><circle cx="505" cy="312" r="32"/><circle cx="548" cy="304" r="28"/><circle cx="585" cy="318" r="24"/><rect x="400" y="314" width="205" height="26" rx="13"/></g>
+    <rect x="522" y="30" width="16" height="110" rx="6" fill="#d8291e" transform="rotate(18 530 120)"/>
+    <rect x="522" y="40" width="16" height="10" fill="#f2c14e" transform="rotate(18 530 120)"/>
+    <path d="M405 120 L595 120 L573 302 Q500 312 427 302 Z" fill="url(#tea)" stroke="#7a4a24" stroke-width="3"/>
+    <path d="M418 140 L436 292" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".25"/>
+    <g fill="#3a2016"><circle cx="452" cy="284" r="10"/><circle cx="476" cy="292" r="10"/><circle cx="500" cy="286" r="10"/><circle cx="524" cy="293" r="10"/><circle cx="548" cy="285" r="10"/><circle cx="465" cy="268" r="9"/><circle cx="535" cy="270" r="9"/></g>
+    <path d="M398 120 Q500 82 602 120 Z" fill="#fffaf0" stroke="#7a4a24" stroke-width="3"/>
+    <rect x="394" y="114" width="212" height="12" rx="6" fill="#fffaf0" stroke="#7a4a24" stroke-width="3"/>
+    <ellipse cx="456" cy="200" rx="14" ry="8" fill="#ff8a8a" opacity=".55"/><ellipse cx="544" cy="200" rx="14" ry="8" fill="#ff8a8a" opacity=".55"/>
+    <path d="M470 218 q-18 18 -8 46 q4 -16 14 -22 q-2 22 12 34 q2 -20 12 -26 q10 6 12 26 q14 -12 12 -34 q10 6 14 22 q10 -28 -8 -46 z" fill="#fff" stroke="#e8dccb" stroke-width="2"/>
+    <g fill="none" stroke="#3a2016" stroke-width="5" stroke-linecap="round">
+      <g data-f="normal"><circle cx="470" cy="182" r="7" fill="#3a2016" stroke="none"/><circle cx="530" cy="182" r="7" fill="#3a2016" stroke="none"/><path d="M486 212 q14 10 28 0"/></g>
+      <g data-f="laugh"><path d="M458 176 l14 7 -14 7M542 176 l-14 7 14 7"/><path d="M482 206 q18 26 36 0 z" fill="#7a2a1a"/></g>
+      <g data-f="meh"><path d="M460 184h20M520 184h20"/><path d="M490 214h20"/><text x="560" y="168" font-size="30" fill="#3a2016" stroke="none">…</text></g>
+      <g data-f="yes"><path d="M460 184 q10 -10 20 0M520 184 q10 -10 20 0"/><path d="M488 210 q12 8 24 0"/></g>
+      <g data-f="up"><path d="M458 160 q12 -9 24 0M518 160 q12 -9 24 0"/><circle cx="470" cy="182" r="11" fill="#fff"/><circle cx="530" cy="182" r="11" fill="#fff"/><circle cx="470" cy="175" r="5" fill="#3a2016" stroke="none"/><circle cx="530" cy="175" r="5" fill="#3a2016" stroke="none"/><ellipse cx="500" cy="212" rx="6" ry="7" fill="#7a2a1a"/></g>
+      <g data-f="nervous"><path d="M458 168 L480 161M520 161 L542 168"/><circle cx="470" cy="183" r="6" fill="#3a2016" stroke="none"/><circle cx="530" cy="183" r="6" fill="#3a2016" stroke="none"/><path d="M482 213 q4.5 -6 9 0 q4.5 6 9 0 q4.5 -6 9 0 q4.5 6 9 0"/><path d="M568 146 q-11 17 0 24 q11 -7 0 -24z" fill="#a8e6ff" stroke="#3a7a9a" stroke-width="2"/></g>
+      <g data-f="squint"><path d="M458 175 l17 7 -17 7M542 175 l-17 7 17 7"/><rect x="484" y="203" width="32" height="13" rx="4" fill="#fff"/><path d="M484 209.5h32M492 203v13M500 203v13M508 203v13" stroke-width="2"/></g>
+      <g data-f="peek"><path d="M460 185 q10 6 20 0"/><path d="M518 162 q12 -10 26 -2"/><circle cx="531" cy="184" r="12" fill="#fff"/><circle cx="533" cy="186" r="5" fill="#3a2016" stroke="none"/><path d="M490 213h20"/></g>
+      <g data-f="side"><path d="M458 166 h22M518 160 q12 -9 26 0"/><circle cx="470" cy="184" r="10" fill="#fff"/><circle cx="530" cy="184" r="10" fill="#fff"/><circle cx="476" cy="187" r="5" fill="#3a2016" stroke="none"/><circle cx="536" cy="187" r="5" fill="#3a2016" stroke="none"/><path d="M490 215 l18 -5"/></g>
+      <g data-f="excited"><polygon points="470.0,168.0 473.5,177.1 483.3,177.7 475.7,183.9 478.2,193.3 470.0,188.0 461.8,193.3 464.3,183.9 456.7,177.7 466.5,177.1" fill="#f2c14e" stroke="#3a2016" stroke-width="2"/><polygon points="530.0,168.0 533.5,177.1 543.3,177.7 535.7,183.9 538.2,193.3 530.0,188.0 521.8,193.3 524.3,183.9 516.7,177.7 526.5,177.1" fill="#f2c14e" stroke="#3a2016" stroke-width="2"/><path d="M476 203 q24 32 48 0 z" fill="#7a2a1a"/><path d="M490 214 q10 8 20 0" fill="#ff8a8a" stroke="none"/><path d="M598 136 Q598 150 612 150 Q598 150 598 164 Q598 150 584 150 Q598 150 598 136Z" fill="#fff6c8" stroke="none"/><path d="M404 149 Q404 160 415 160 Q404 160 404 171 Q404 160 393 160 Q404 160 404 149Z" fill="#fff6c8" stroke="none"/><path d="M612 223 Q612 232 621 232 Q612 232 612 241 Q612 232 603 232 Q612 232 612 223Z" fill="#fff6c8" stroke="none"/><path d="M392 228 Q392 236 400 236 Q392 236 392 244 Q392 236 384 236 Q392 236 392 228Z" fill="#fff6c8" stroke="none"/></g>
+      <g data-f="shock"><circle cx="470" cy="180" r="12" fill="#fff"/><circle cx="530" cy="180" r="12" fill="#fff"/><circle cx="470" cy="180" r="4" fill="#3a2016"/><circle cx="530" cy="180" r="4" fill="#3a2016"/><ellipse cx="500" cy="214" rx="8" ry="10" fill="#7a2a1a"/></g>
+    </g>
+  </g>
+  </g>
+  <!-- altar -->
+  <rect x="170" y="336" width="660" height="16" rx="4" fill="#b8862c"/>
+  <path d="M190 352h620v96H190z" fill="#a51c15"/>
+  <path d="M190 352h620v12H190z" fill="#f2c14e"/>
+  <g fill="none" stroke="#f2c14e" stroke-width="2" opacity=".7"><path d="M220 380h560M220 430h560"/><circle cx="300" cy="405" r="14"/><circle cx="700" cy="405" r="14"/></g>
+  <rect x="425" y="378" width="150" height="52" rx="6" fill="#2b0605" stroke="#f2c14e" stroke-width="3"/>
+  <text x="500" y="414" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="28" fill="#f2c14e" letter-spacing="4">珍奶大仙</text>
+  <!-- burner + smoke -->
+  <path class="smoke" d="M650 300 q-10 -20 0 -40 q10 -20 0 -40"/><path class="smoke b" d="M662 300 q10 -20 0 -40 q-10 -20 0 -40"/><path class="smoke c" d="M656 300 q-8 -24 4 -44 q8 -18 -4 -40"/>
+  <path d="M624 308h66l-8 30h-50z" fill="#c9962f" stroke="#7a5212" stroke-width="2"/><path d="M650 308v-14M656 308v-18M662 308v-14" stroke="#7a2a1a" stroke-width="3"/>
+  <!-- candles -->
+  <g><rect x="172" y="250" width="26" height="88" rx="4" fill="#d8291e"/><rect x="168" y="330" width="34" height="8" fill="#f2c14e"/><ellipse class="flame" cx="185" cy="234" rx="10" ry="18" fill="#ffcf4a"/><ellipse class="flame" cx="185" cy="238" rx="5" ry="10" fill="#fff6c8"/></g>
+  <g><rect x="802" y="250" width="26" height="88" rx="4" fill="#d8291e"/><rect x="798" y="330" width="34" height="8" fill="#f2c14e"/><ellipse class="flame b" cx="815" cy="234" rx="10" ry="18" fill="#ffcf4a"/><ellipse class="flame b" cx="815" cy="238" rx="5" ry="10" fill="#fff6c8"/></g>
+</svg>
+<div class="jiao" id="j1"><div class="rock"><svg class="pc" viewBox="0 0 80 140"><path class="body" d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z"/><g class="cvx"><path d="M62 10 C 69 40, 69 100, 62 130" fill="none" stroke="#3d0604" stroke-width="8" opacity=".45"/><path d="M19 32 C 10 52, 9 88, 17 110" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><ellipse cx="25" cy="54" rx="8" ry="22" fill="#fff" opacity=".55"/><circle cx="31" cy="98" r="4" fill="#fff" opacity=".4"/></g><g class="flt"><path d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z" transform="translate(5 9.8) scale(.86)" fill="#ea6a5e"/><path d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z" transform="translate(9 16) scale(.76)" fill="none" stroke="#c9463b" stroke-width="1.5" stroke-dasharray="2 6" opacity=".7"/></g></svg></div></div>
+<div class="jiao" id="j2"><div class="rock"><svg class="pc" viewBox="0 0 80 140"><path class="body" d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z"/><g class="cvx"><path d="M62 10 C 69 40, 69 100, 62 130" fill="none" stroke="#3d0604" stroke-width="8" opacity=".45"/><path d="M19 32 C 10 52, 9 88, 17 110" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><ellipse cx="25" cy="54" rx="8" ry="22" fill="#fff" opacity=".55"/><circle cx="31" cy="98" r="4" fill="#fff" opacity=".4"/></g><g class="flt"><path d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z" transform="translate(5 9.8) scale(.86)" fill="#ea6a5e"/><path d="M62 4 C -16 12, -16 128, 62 136 C 70 100, 70 40, 62 4 Z" transform="translate(9 16) scale(.76)" fill="none" stroke="#c9463b" stroke-width="1.5" stroke-dasharray="2 6" opacity=".7"/></g></svg></div></div>
+
+<div class="say" id="say" aria-live="polite"><p><span id="line"></span><span class="grp" id="grp"></span></p><div class="seal">珍奶<br>大仙</div></div>
+</div>
+</div>
+
+<style>
+.status{text-align:center;font:700 clamp(17px,2.2vw,24px)/1.3 "LXGW WenKai TC",serif;color:#fff3d6;min-height:1.4em;margin:16px 0 4px}
+.ctrl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0 40px}
+.main{background:linear-gradient(#ffd96a,#e0a82e);color:#4a0d08;border:0;border-radius:999px;padding:14px 60px;font:900 clamp(24px,3.4vw,34px)/1.2 "Noto Serif TC",serif;letter-spacing:.3em;min-height:64px;box-shadow:0 7px 0 #8a5a12,0 12px 28px #0007;transition:transform .1s,box-shadow .1s}
+.main:active{transform:translateY(5px);box-shadow:0 2px 0 #8a5a12}
+.sub{background:transparent;color:var(--ink);border:2px solid #f2c14e99;border-radius:999px;padding:12px 30px;min-height:64px;font:700 clamp(18px,2.4vw,24px)/1.2 "Noto Serif TC",serif;letter-spacing:.15em}
+.sub:hover{background:#f2c14e22}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<div class="wrap">
+  <div class="status" id="status">按下擲筊，請示珍奶大仙。</div>
+  <div class="ctrl"><button class="main" id="btn">擲筊</button><button class="sub" id="reset" disabled>重新開始</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* 四組的名字和顏色：要改組名就改這裡 */
+const GROUPS=[{n:'第一組',c:'#f2c14e'},{n:'第二組',c:'#7fd1b9'},{n:'第三組',c:'#f4a3b4'},{n:'第四組',c:'#9ec5ff'}];
+const REASONS=["因為 1 + 1 = 2","因為星期一的下一天是星期二","因為 2 比 1 大","因為正方形的四個邊一樣長","因為一年有 12 個月","因為蘋果只會往下掉，不會往上飛","因為月亮繞地球一圈大約 27 天","因為魚住在水裡","因為 2 是唯一的偶數質數","因為 1 公尺等於 100 公分","因為植物會行光合作用","因為磁鐵同極相斥、異極相吸","因為地球繞太陽一圈大約 365 天","因為鳥會飛","因為太陽從東邊升起","因為 sin 30° = 1/2","因為冰會浮在水上","因為白光通過三稜鏡會變成彩虹","因為現在完成式是 have + 過去分詞","因為 can 後面要接原形動詞","因為英文句子的第一個字母要大寫","因為形容詞是用來形容名詞的","因為牆角是 90 度","因為晚上天會黑","因為圓周率是 3.14159……","因為三角形的內角和是 180 度","因為每個作用力都有一個反作用力","因為水燒到 100 度就會滾","因為 E = mc²","因為 a² + b² = c²","因為一天有 24 小時","因為 go 的過去式是 went","因為光每秒大約跑 30 萬公里","因為 1 小時有 60 分鐘","因為地球是圓的","因為萬有引力定律今天還是有效","因為第三人稱單數的動詞要加 s","因為被動語態是 be 動詞 + 過去分詞"];
+const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+const ri=n=>Math.floor(rnd()*n);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const deity=$('#deity'),dwrap=$('#dwrap'),say=$('#say'),btn=$('#btn'),rst=$('#reset'),status=$('#status');
+const J=[$('#j1'),$('#j2')],R=J.map(el=>el.querySelector('.rock')),P=J.map(el=>el.querySelector('.pc'));
+const MIR=[1,-1];   /* 右邊那片左右翻過來，兩片面對面 */
+const mood=m=>deity.setAttribute('data-mood',m);
+const jump=(h,ms)=>{try{deity.animate([{transform:'translateY(0)'},{transform:`translateY(${-h}px)`},{transform:'translateY(0)'}],{duration:ms,easing:'ease-out',composite:'add'})}catch(e){}};
+const jitter=ms=>{try{deity.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:ms,composite:'add'})}catch(e){}};
+let moodTimers=[];const later=(ms,f)=>moodTimers.push(setTimeout(f,ms));const clearLater=()=>{moodTimers.forEach(clearTimeout);moodTimers=[]};
+let state='idle',lastR=-1,AC=null;
+
+/* 聲音 */
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function noise(c,at,len,freq,q,vol){const n=Math.floor(c.sampleRate*len),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;const g=c.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(c.destination);s.start(at)}
+function clack(v=1){const c=ac();if(!c)return;noise(c,c.currentTime,.06,1400+Math.random()*500,4,1.3*v);noise(c,c.currentTime+.07,.05,1700+Math.random()*500,4,.9*v)}
+function drumroll(ms){const c=ac();if(!c)return;let t=0,gap=.16;const end=ms/1000;while(t<end){noise(c,c.currentTime+t,.05,180,1.2,.5+.6*t/end);t+=gap;gap=Math.max(.045,gap*.93)}}
+function gong(){const c=ac();if(!c)return;[196,392,523].forEach((fq,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.28/(i+1),c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.8);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+1.9)})}
+
+function setFace(k,ph){
+  const sx=Math.max(.07,Math.abs(Math.cos(ph)));
+  P[k].style.transform=`scaleX(${MIR[k]*sx})`;
+  J[k].classList.toggle('flat',Math.round(ph/Math.PI)%2===1);
+}
+function reset(){
+  J.forEach((el,k)=>{el.getAnimations().forEach(a=>a.cancel());R[k].getAnimations().forEach(a=>a.cancel());el.className='jiao';setFace(k,0)});
+  clearLater();say.classList.remove('show');dwrap.classList.remove('aside');mood('normal');
+  status.textContent='按下擲筊，請示珍奶大仙。';
+  rst.disabled=true;state='idle';
+}
+
+async function toss(){
+  if(state==='busy')return;
+  ac();
+  if(state==='shown'){reset();await wait(700)}
+  state='busy';btn.disabled=true;rst.disabled=true;
+  const g=ri(4);                                   /* 四組各 25% */
+  let r;do{r=ri(REASONS.length)}while(r===lastR);lastR=r;
+
+  mood('shock');jump(18,350);status.textContent='大仙，請指示！';
+  await wait(450);
+  mood('up');status.textContent='筊杯飛出去了……';
+
+  const T=3400,LAND=.8;
+  drumroll(T*LAND);
+  /* 大仙的表情跟著筊杯走 */
+  later(T*.5,()=>{mood('nervous');jitter(400)});
+  later(T*.7,()=>mood('squint'));
+  const fin2=[];
+  const anims=J.map((el,k)=>{
+    const s=k?1:-1,x=50+s*(4+rnd()*4),y=82+rnd()*5,end=s*720+(rnd()*40-20);
+    fin2[k]={x:x+s*1.8,y,end};
+    return el.animate([
+      {left:'50%',top:'125%',transform:'translate(-50%,-50%) rotate(0deg) scale(1.5)',easing:'cubic-bezier(.2,.7,.4,1)'},
+      {left:(50+s*2)+'%',top:'26%',transform:`translate(-50%,-50%) rotate(${end*.35}deg) scale(2.1)`,offset:.3,easing:'ease-in-out'},
+      {left:(50+s*4)+'%',top:'20%',transform:`translate(-50%,-50%) rotate(${end*.55}deg) scale(2.2)`,offset:.5,easing:'cubic-bezier(.5,0,.9,.6)'},
+      {left:x+'%',top:y+'%',transform:`translate(-50%,-50%) rotate(${end*.96}deg) scale(1)`,offset:LAND,easing:'ease-out'},
+      {left:(x+s*1.2)+'%',top:(y-7)+'%',transform:`translate(-50%,-50%) rotate(${end*.99}deg) scale(1.08)`,offset:.89,easing:'ease-in'},
+      {left:(x+s*1.8)+'%',top:y+'%',transform:`translate(-50%,-50%) rotate(${end}deg) scale(1)`}
+    ],{duration:T,fill:'forwards'});
+  });
+  /* 翻面：一開始翻很快，越接近落地越慢 */
+  const start=J.map(()=>ri(2)),fin=J.map(()=>ri(2));
+  const N=J.map((_,k)=>{let n=6+ri(3);if((n+start[k])%2!==fin[k])n++;return n});
+  const t0=performance.now(),dur=T*LAND;
+  await new Promise(done=>{
+    const step=now=>{
+      const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      J.forEach((_,k)=>setFace(k,(start[k]+N[k]*e)*Math.PI));
+      if(p<1)requestAnimationFrame(step);else done();
+    };
+    requestAnimationFrame(step);
+  });
+  clack(1);jump(8,250);
+  await wait(T*(1-LAND)*.55);clack(.5);mood('peek');
+  await Promise.all(anims.map(a=>a.finished.catch(()=>{})));
+  /* 落地後晃一晃 */
+  status.textContent='筊杯落地……大仙正在看……';mood('peek');
+  later(600,()=>mood('side'));later(1300,()=>{mood('nervous');jitter(500)});
+  await Promise.all(R.map((el,k)=>el.animate([{transform:'rotate(0)'},{transform:`rotate(${k?-10:10}deg)`},{transform:`rotate(${k?6:-6}deg)`},{transform:`rotate(${k?-3:3}deg)`},{transform:'rotate(0)'}],{duration:900,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{})));
+  await wait(800);
+
+  $('#line').textContent=REASONS[r]+'，我把你分到';
+  $('#grp').textContent=GROUPS[g].n;say.style.setProperty('--c',GROUPS[g].c);
+  clearLater();dwrap.classList.add('aside');mood('excited');jump(34,600);
+  /* 筊杯飛到右上方展示，判決紙條升到地板上 */
+  await Promise.all(J.map((el,k)=>{
+    const f=fin2[k],s=k?1:-1;
+    el.classList.add('glow');
+    return el.animate([
+      {left:f.x+'%',top:f.y+'%',transform:`translate(-50%,-50%) rotate(${f.end}deg) scale(1)`},
+      {left:(73+s*7)+'%',top:'38%',transform:`translate(-50%,-50%) rotate(${s*720}deg) scale(1.8)`}
+    ],{duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished.catch(()=>{});
+  }));
+  say.classList.add('show');gong();
+  status.textContent='大仙已下判決。';
+  state='shown';btn.disabled=false;rst.disabled=false;rst.focus();
+}
+btn.addEventListener('click',toss);
+rst.addEventListener('click',()=>{if(state==='shown'){reset();btn.focus()}});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();toss()}});
+reset();
+}
+</script>
+</body>
+</html>
